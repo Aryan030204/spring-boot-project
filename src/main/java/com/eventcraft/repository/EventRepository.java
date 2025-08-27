@@ -1,0 +1,9 @@
+package com.eventcraft.repository;
+
+import com.eventcraft.model.Event;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import java.util.List;
+
+public interface EventRepository extends MongoRepository<Event, String> {
+    List<Event> findByScheduledBy(String userId);
+}
